@@ -1,0 +1,16 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia
+{% endblock %}
+
+{% block body %}
+    <h1 style="padding: 10px 0 0 40px;">All Pages</h1>
+    <ul class="itemlist">
+        {% for entry in entries %}
+            <li class="oneitem">
+                <a class="oneitemlink" href="{% url 'encyclopedia:page' name=entry %}">{{ entry }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

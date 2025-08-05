@@ -1,0 +1,16 @@
+{% extends "encyclopedia/layout.html" %}
+{% load widget_tweaks %}
+
+{% block title %}
+    {{title}}
+{% endblock %}
+
+{% block body %}
+    <h1>edit Task</h1>
+    <form action="{% url 'encyclopedia:edit' name=title %}" method="POST">
+        {% csrf_token %}
+        <h4>{{title}}</h4>
+        <textarea name="content">{{content}}</textarea>
+        <input type="submit" value="save">
+    </form>
+{% endblock %}
